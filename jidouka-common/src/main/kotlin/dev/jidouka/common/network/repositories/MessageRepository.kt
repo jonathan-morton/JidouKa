@@ -4,6 +4,7 @@ import dev.jidouka.common.extensions.traceF
 import dev.jidouka.common.network.JsonManager
 import dev.jidouka.common.network.models.hass.websocket.AuthorizationMessage
 import dev.jidouka.common.network.models.hass.websocket.AuthorizationMessageSerializer
+import dev.jidouka.common.network.models.hass.websocket.CoreConfigurationData
 import dev.jidouka.common.network.models.hass.websocket.HaRequest
 import dev.jidouka.common.network.models.hass.websocket.MessageBase
 import dev.jidouka.common.network.models.hass.websocket.ResultResponse
@@ -21,6 +22,7 @@ public interface MessageRepository {
     public suspend fun serializeRequest(request: HaRequest): String
 
     public suspend fun parseStates(result: JsonElement): List<StateData>
+    public suspend fun parseConfiguration(result: JsonElement): CoreConfigurationData
     public suspend fun parseServiceActionData(result: JsonElement): ResultResponse.Success.Data
 
 }
@@ -51,6 +53,11 @@ public class MessageRepositoryDefault(
     override suspend fun serializeRequest(request: HaRequest): String {
         val json = jsonManager.json
         return json.encodeToString<MessageBase>(request)
+    }
+
+    override suspend fun parseConfiguration(result: JsonElement): CoreConfigurationData {
+        val json = jsonManager.json
+        return json.decodeFromJsonElement(result)
     }
 
     override suspend fun parseStates(result: JsonElement): List<StateData> {

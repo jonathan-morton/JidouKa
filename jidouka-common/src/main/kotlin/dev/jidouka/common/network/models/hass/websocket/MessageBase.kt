@@ -81,6 +81,14 @@ public sealed class HaRequest : MessageBase() {
     }
 
     @Serializable
+    public data class GetConfigRequest(
+        override val id: Int
+    ) : HaRequest() {
+        @SerialName("type")
+        override val messageType: MessageType = MessageType.GetConfig
+    }
+
+    @Serializable
     internal data class PingRequest(
         override val id: Int
     ) : HaRequest() {

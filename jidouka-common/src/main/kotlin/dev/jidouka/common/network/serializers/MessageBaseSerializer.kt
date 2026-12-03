@@ -36,9 +36,11 @@ internal object MessageBaseSerializer : JsonContentPolymorphicSerializer<Message
             MessageType.AuthorizationOk,
             MessageType.AuthorizationInvalid,
             MessageType.CallServiceAction,
+            MessageType.GetConfig,
             MessageType.GetStates,
             MessageType.Ping,
             MessageType.Unknown -> throw SerializationException("Unexpected message type: $messageType")
+
         }
     }
 }

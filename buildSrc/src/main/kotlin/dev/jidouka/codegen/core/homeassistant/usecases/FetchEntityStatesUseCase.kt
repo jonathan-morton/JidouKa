@@ -1,4 +1,4 @@
-package dev.jidouka.codegen.usecases
+package dev.jidouka.codegen.core.homeassistant.usecases
 
 import dev.jidouka.common.client.WebSocketRequestClient
 import dev.jidouka.common.configuration.HomeAssistantConfiguration

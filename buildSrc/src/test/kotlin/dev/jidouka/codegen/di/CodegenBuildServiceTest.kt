@@ -32,7 +32,7 @@ class CodegenBuildServiceTest {
     @Test
     fun `resolves every use case the tasks call`() {
         registeredService().use { service ->
-            service.fetchEntityStatesUseCase
+            service.generateEntitiesUseCase
         }
     }
 
@@ -41,7 +41,7 @@ class CodegenBuildServiceTest {
         val service = registeredService()
         service.close()
 
-        assertFails { service.fetchEntityStatesUseCase }
+        assertFails { service.generateEntitiesUseCase }
     }
 
     private fun registeredService(): CodegenBuildService {
