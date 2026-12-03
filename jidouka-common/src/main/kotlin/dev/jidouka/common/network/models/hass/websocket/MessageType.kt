@@ -42,6 +42,9 @@ internal enum class MessageType {
     @SerialName("get_states")
     GetStates,
 
+    @SerialName("get_config")
+    GetConfig,
+
     @SerialName("ping")
     Ping,
 

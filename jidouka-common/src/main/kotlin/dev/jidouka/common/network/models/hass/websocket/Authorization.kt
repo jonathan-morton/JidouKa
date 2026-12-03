@@ -105,11 +105,13 @@ internal class AuthorizationMessageSerializer(
             MessageType.SubscribeTrigger,
             MessageType.UnsubscribeEvents,
             MessageType.CallServiceAction,
+            MessageType.GetConfig,
             MessageType.GetStates,
             MessageType.Ping,
             MessageType.Pong -> {
                 throw SerializationException("Invalid auth message type: $messageType")
             }
+
         }
     }
 }

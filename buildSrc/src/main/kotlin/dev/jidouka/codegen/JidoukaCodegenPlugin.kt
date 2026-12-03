@@ -58,7 +58,8 @@ public abstract class JidoukaCodegenPlugin : Plugin<Project> {
             outputPackage.set(extension.outputPackage)
 
             excludedDomains.set(extension.entities.excludedDomains)
-            entityNameOverrides.set(extension.entities.entityNameOverrides)
+            excludedEntities.set(extension.entities.excludedEntities)
+            propertyNameOverrides.set(extension.entities.propertyNameOverrides)
 
             haHost.set(extension.haHost)
             haPort.set(extension.haPort)
@@ -66,6 +67,7 @@ public abstract class JidoukaCodegenPlugin : Plugin<Project> {
             haAccessToken.set(extension.haAccessToken)
 
             outputDirectory.set(generatedDirectory)
+            runRecordDirectory.set(project.rootProject.layout.projectDirectory.dir(RUN_RECORD_PATH))
 
             onlyIf("entities generation is enabled") {
                 entitiesEnabled.get()
@@ -100,6 +102,9 @@ public abstract class JidoukaCodegenPlugin : Plugin<Project> {
         private const val TASK_GROUP = "jidouka"
         private const val DEFAULT_OUTPUT_PACKAGE = "dev.jidouka.generated"
         private const val GENERATED_SOURCES_PATH = "generated/jidouka/main/kotlin"
+
+        @Deprecated("Temporary: run record, deleted with RunRecord")
+        private const val RUN_RECORD_PATH = "output/runs"
         private const val KOTLIN_JVM_PLUGIN_ID = "org.jetbrains.kotlin.jvm"
         private const val COMPILE_KOTLIN_TASK_NAME = "compileKotlin"
     }

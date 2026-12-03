@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalTime::class)
 
-package dev.jidouka.codegen.usecases
+package dev.jidouka.codegen.core.homeassistant.usecases
 
 import dev.jidouka.codegen.BaseUnitTest
 import dev.jidouka.common.client.WebSocketRequestClient

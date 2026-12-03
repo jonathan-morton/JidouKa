@@ -8,9 +8,10 @@ kotlinx-coroutines = "1.11.0"
 kotlinx-serialization-json = "1.11.0"
 logback = "1.6.3"
 kotlin-logging = "8.0.01"
-mockk = "1.14.9"
+mockk = "1.14.13"
 turbine = "1.2.1"
 dokka = "2.2.0"
+commons-text = "1.15.0"
 
 [libraries]
 jidouka-common = { module = "dev.jidouka:jidouka-common" }
@@ -36,6 +37,7 @@ kotlin-logging = { module = "io.github.oshai:kotlin-logging-jvm", version.ref = 
 kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
+commons-text = { module = "org.apache.commons:commons-text", version.ref = "commons-text" }
 
 koin-bom = { module = "io.insert-koin:koin-bom", version.ref = "koin-bom" }
 koin-core = { module = "io.insert-koin:koin-core" }
